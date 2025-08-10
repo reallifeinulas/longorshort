@@ -1,0 +1,61 @@
+# Development Environment Configuration
+environment: development
+debug_mode: true
+
+# Database Settings
+database:
+  postgres_host: localhost
+  postgres_port: 5432
+  postgres_user: longorshort
+  postgres_password: trading123
+  postgres_db: longorshort_dev
+  
+  redis_host: localhost
+  redis_port: 6379
+  redis_db: 0
+
+# Trading Settings
+trading:
+  enable_real_trading: false
+  enable_paper_trading: true
+  enable_ml_predictions: true
+  
+  # Development-friendly settings
+  max_position_size: 0.05
+  max_daily_loss: 0.02
+  stop_loss_percentage: 0.01
+  take_profit_percentage: 0.02
+  model_confidence_threshold: 0.8
+  transaction_cost: 0.001
+  max_concurrent_trades: 3
+
+# Model Settings
+model:
+  active_model_profile: "xgboost_conservative"
+  retrain_interval_hours: 48
+  feature_update_interval: 300  # 5 minutes for dev
+
+# Feature Flags
+feature_flags:
+  websocket_streaming: true
+  email_alerts: false
+  telegram_alerts: false
+  metrics_collection: true
+  
+# Performance Settings  
+performance:
+  max_api_requests_per_minute: 1000
+  cache_ttl_seconds: 60
+  websocket_heartbeat_interval: 30
+
+# Security Settings
+security:
+  rate_limit_requests: 1000
+  rate_limit_window: 60
+  jwt_expiration_hours: 24
+
+# Logging
+logging:
+  level: "DEBUG"
+  enable_file_logging: true
+  log_rotation: "daily"

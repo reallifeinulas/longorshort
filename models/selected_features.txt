@@ -1,0 +1,15 @@
+open
+high
+low
+close
+volume
+SMA_20
+SMA_50
+EMA_20
+EMA_50
+RSI_14
+MACD_12_26_9
+MACDs_12_26_9
+BBL_5_2.0
+BBM_5_2.0
+BBU_5_2.0

@@ -1,0 +1,71 @@
+# Staging Environment Configuration
+environment: staging
+debug_mode: false
+
+# Database Settings
+database:
+  postgres_host: staging-db
+  postgres_port: 5432
+  postgres_user: longorshort
+  postgres_password: "{{ POSTGRES_PASSWORD }}"
+  postgres_db: longorshort_staging
+  
+  redis_host: staging-redis
+  redis_port: 6379
+  redis_db: 0
+
+# Trading Settings
+trading:
+  enable_real_trading: false
+  enable_paper_trading: true
+  enable_ml_predictions: true
+  
+  # Staging settings - more conservative
+  max_position_size: 0.08
+  max_daily_loss: 0.03
+  stop_loss_percentage: 0.015
+  take_profit_percentage: 0.03
+  model_confidence_threshold: 0.75
+  transaction_cost: 0.001
+  max_concurrent_trades: 5
+
+# Model Settings
+model:
+  active_model_profile: "xgboost_default"
+  retrain_interval_hours: 24
+  feature_update_interval: 120  # 2 minutes
+
+# Feature Flags
+feature_flags:
+  websocket_streaming: true
+  email_alerts: true
+  telegram_alerts: false
+  metrics_collection: true
+  
+# Performance Settings  
+performance:
+  max_api_requests_per_minute: 500
+  cache_ttl_seconds: 180
+  websocket_heartbeat_interval: 30
+
+# Security Settings
+security:
+  rate_limit_requests: 200
+  rate_limit_window: 60
+  jwt_expiration_hours: 8
+
+# Logging
+logging:
+  level: "INFO"
+  enable_file_logging: true
+  log_rotation: "weekly"
+
+# Monitoring
+monitoring:
+  enable_health_checks: true
+  health_check_interval: 60
+  enable_performance_monitoring: true
+  alert_thresholds:
+    cpu_usage: 80
+    memory_usage: 85
+    response_time: 2000

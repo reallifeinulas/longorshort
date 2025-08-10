@@ -1,0 +1,105 @@
+# Production Environment Configuration
+environment: production
+debug_mode: false
+
+# Database Settings
+database:
+  postgres_host: "{{ POSTGRES_HOST }}"
+  postgres_port: 5432
+  postgres_user: "{{ POSTGRES_USER }}"
+  postgres_password: "{{ POSTGRES_PASSWORD }}"
+  postgres_db: longorshort_prod
+  
+  redis_host: "{{ REDIS_HOST }}"
+  redis_port: 6379
+  redis_db: 0
+  redis_password: "{{ REDIS_PASSWORD }}"
+
+# Trading Settings
+trading:
+  enable_real_trading: true
+  enable_paper_trading: true
+  enable_ml_predictions: true
+  
+  # Production settings - balanced approach
+  max_position_size: 0.1
+  max_daily_loss: 0.05
+  stop_loss_percentage: 0.02
+  take_profit_percentage: 0.05
+  model_confidence_threshold: 0.7
+  transaction_cost: 0.001
+  max_concurrent_trades: 8
+
+# Model Settings
+model:
+  active_model_profile: "xgboost_default"
+  retrain_interval_hours: 12
+  feature_update_interval: 60  # 1 minute
+
+# Feature Flags
+feature_flags:
+  websocket_streaming: true
+  email_alerts: true
+  telegram_alerts: true
+  metrics_collection: true
+  
+# Performance Settings  
+performance:
+  max_api_requests_per_minute: 200
+  cache_ttl_seconds: 300
+  websocket_heartbeat_interval: 60
+
+# Security Settings
+security:
+  rate_limit_requests: 100
+  rate_limit_window: 60
+  jwt_expiration_hours: 4
+  enable_api_key_auth: true
+  enable_ip_whitelist: true
+
+# Logging
+logging:
+  level: "INFO"
+  enable_file_logging: true
+  log_rotation: "daily"
+  max_file_size: "100MB"
+  backup_count: 30
+
+# Monitoring
+monitoring:
+  enable_health_checks: true
+  health_check_interval: 30
+  enable_performance_monitoring: true
+  enable_error_tracking: true
+  alert_thresholds:
+    cpu_usage: 70
+    memory_usage: 80
+    response_time: 1000
+    error_rate: 0.01
+
+# Exchange Settings
+exchanges:
+  binance:
+    api_key: "{{ BINANCE_API_KEY }}"
+    secret_key: "{{ BINANCE_SECRET_KEY }}"
+    testnet: false
+    
+  coinbase:
+    api_key: "{{ COINBASE_API_KEY }}"
+    secret_key: "{{ COINBASE_SECRET_KEY }}"
+    passphrase: "{{ COINBASE_PASSPHRASE }}"
+    sandbox: false
+
+# Backup & Recovery
+backup:
+  enable_automated_backup: true
+  backup_interval_hours: 6
+  retention_days: 30
+  backup_location: "s3://longorshort-backups/"
+
+# Compliance
+compliance:
+  enable_trade_logging: true
+  enable_audit_trail: true
+  data_retention_days: 2555  # 7 years
+  enable_regulatory_reporting: true
